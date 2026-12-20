@@ -22,7 +22,7 @@ import { downloadInvoicePdf, shareInvoiceBill } from './utils/pdfAndShare';
 function buildInvoiceFromCompany(company, prevInvoice = null) {
   return {
     historyId: null,
-    invoiceNo: 'EHT//27-28',
+    invoiceNo: 'EHT/   /27-28',
     invoiceDate: '',
     truckNo: prevInvoice?.truckNo || '',
     reverseCharge: 'No',
@@ -54,7 +54,7 @@ function buildInvoiceFromCompany(company, prevInvoice = null) {
 function buildBlankInvoice() {
   return {
     historyId: null,
-    invoiceNo: 'EHT//27-28',
+    invoiceNo: 'EHT/   /27-28',
     invoiceDate: '',
     truckNo: '',
     reverseCharge: 'No',
