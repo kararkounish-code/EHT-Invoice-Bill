@@ -325,10 +325,180 @@ export const DEFAULT_COMPANIES = [
       },
     ],
   },
+  {
+    id: 'punjab-hydraulics',
+    name: 'PUNJAB HYDRAULICS PVT. LTD.',
+    billedTo: {
+      name: 'PUNJAB HYDRAULICS PVT. LTD.',
+      address: '67, BENTINCK STREET, KOLKATA-69',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AABCP7700N1Z3',
+    },
+    shippedTo: {
+      name: 'PUNJAB HYDRAULICS PVT. LTD.',
+      address: 'SANKARAIL INDUSTRIAL PARK, JALA DHULAGORI, DHULAGORI, HOWRAH-711 313',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AABCP7700N1Z3',
+    },
+    defaultItems: [
+      {
+        sl: 1,
+        description: '7/8" Lock Bolt\nHARDENING AND TEMPERING',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 10.0,
+        amount: '',
+      },
+    ],
+  },
+  {
+    id: 'rahee-infratech',
+    name: 'RAHEE INFRATECH LIMITED',
+    billedTo: {
+      name: 'RAHEE INFRATECH LIMITED',
+      address: '107, Lakhinarayana Talla Road, Shalimar, B- Garden, Howrah-711103',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AABCR2809Q1ZV',
+    },
+    shippedTo: {
+      name: 'RAHEE INFRATECH LIMITED',
+      address: '107, Lakhinarayana Talla Road, Shalimar, B- Garden, Howrah-711103',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AABCR2809Q1ZV',
+    },
+    defaultItems: [
+      {
+        sl: 1,
+        description: 'Anchor Bolt\nHARDENING AND TEMPERING',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 10.0,
+        amount: '',
+      },
+    ],
+  },
+  {
+    id: 'smew-technologies',
+    name: 'SMEW TECHNOLOGIES PVT. LTD.',
+    billedTo: {
+      name: 'SMEW TECHNOLOGIES PVT. LTD.',
+      address: 'Ichapur, Sealdanga, Santragachi, Howrah-711104.',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AAYCS7425E1ZQ',
+    },
+    shippedTo: {
+      name: 'SMEW TECHNOLOGIES PVT. LTD.',
+      address: 'Ichapur, Sealdanga, Santragachi, Howrah-711104.',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AAYCS7425E1ZQ',
+    },
+    defaultItems: [
+      {
+        sl: 1,
+        description: 'M10X30 HEX BOLT F/T',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 11.0,
+        amount: '',
+      },
+      {
+        sl: 2,
+        description: 'M12X50 HEX BOLT F/T\nHARDENING AND TEMPERING',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 11.0,
+        amount: '',
+      },
+    ],
+  },
+  {
+    id: 'rift-industries',
+    name: 'RIFT INDUSTRIES & ENGINEERING PVT. LTD.',
+    billedTo: {
+      name: 'RIFT INDUSTRIES & ENGINEERING PVT. LTD.',
+      address: 'VILL. RAMNAGAR, P.O. BORAL, HOOGLY-712306',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AAFCR9303M1ZW',
+    },
+    shippedTo: {
+      name: 'RIFT INDUSTRIES & ENGINEERING PVT. LTD.',
+      address: 'VILL. RAMNAGAR, P.O. BORAL, HOOGLY-712306',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AAFCR9303M1ZW',
+    },
+    defaultItems: [
+      {
+        sl: 1,
+        description: 'Screw Bolt M16x80mm.',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 12.0,
+        amount: '',
+      },
+      {
+        sl: 2,
+        description: 'Screw Bolt M16x150mm.\nHARDENING AND TEMPERING',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 12.0,
+        amount: '',
+      },
+    ],
+  },
+  {
+    id: 'zen-fasteners',
+    name: 'ZEN FASTENERS PRIVATE LIMITED',
+    billedTo: {
+      name: 'ZEN FASTENERS PRIVATE LIMITED',
+      address: '46/12 Dasarath Ghosh Lane, Howrah-711101.',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AACCZ3268L1ZP',
+    },
+    shippedTo: {
+      name: 'ZEN FASTENERS PRIVATE LIMITED',
+      address: '46/12 Dasarath Ghosh Lane, Howrah-711101.',
+      state: 'WEST BENGAL, Code - 19',
+      gstin: '19AACCZ3268L1ZP',
+    },
+    defaultItems: [
+      {
+        sl: 1,
+        description: 'M 6 X 20 Hex Bolt (8.8)\nCharges for Hardening & Tempering',
+        hsn: '9988',
+        qtyPcs: '',
+        qtyKgs: '',
+        ratePerKg: 15.0,
+        amount: '',
+      },
+    ],
+  },
 ];
 
 function cloneCompanies(list) {
   return JSON.parse(JSON.stringify(list));
+}
+
+export function mergeMissingDefaultCompanies(existingList) {
+  const existing = Array.isArray(existingList) ? existingList : [];
+  const existingNames = new Set(
+    existing.map((c) => String(c?.name || '').trim().toLowerCase()).filter(Boolean)
+  );
+  const missingDefaults = DEFAULT_COMPANIES.filter(
+    (def) => !existingNames.has(def.name.trim().toLowerCase())
+  );
+  if (missingDefaults.length === 0) {
+    return { merged: existing, changed: false };
+  }
+  return {
+    merged: [...existing, ...cloneCompanies(missingDefaults)],
+    changed: true,
+  };
 }
 
 export function loadCompanies() {
@@ -345,7 +515,11 @@ export function loadCompanies() {
       localStorage.setItem(COMPANIES_STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
     }
-    return parsed;
+    const { merged, changed } = mergeMissingDefaultCompanies(parsed);
+    if (changed) {
+      localStorage.setItem(COMPANIES_STORAGE_KEY, JSON.stringify(merged));
+    }
+    return merged;
   } catch {
     return cloneCompanies(DEFAULT_COMPANIES);
   }

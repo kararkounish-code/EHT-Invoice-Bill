@@ -22,7 +22,7 @@ import { downloadInvoicePdf, shareInvoiceBill } from './utils/pdfAndShare';
 function buildInvoiceFromCompany(company, prevInvoice = null) {
   return {
     historyId: null,
-    invoiceNo: prevInvoice?.invoiceNo || 'EHT/114/26-27',
+    invoiceNo: 'EHT//27-28',
     invoiceDate: '',
     truckNo: prevInvoice?.truckNo || '',
     reverseCharge: 'No',
@@ -54,7 +54,7 @@ function buildInvoiceFromCompany(company, prevInvoice = null) {
 function buildBlankInvoice() {
   return {
     historyId: null,
-    invoiceNo: 'EHT/114/26-27',
+    invoiceNo: 'EHT//27-28',
     invoiceDate: '',
     truckNo: '',
     reverseCharge: 'No',
@@ -110,7 +110,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('create');
   const [mobileView, setMobileView] = useState('edit'); // 'edit' | 'preview'
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [floatingChatOpen, setFloatingChatOpen] = useState(false);
 
   const [companyModalOpen, setCompanyModalOpen] = useState(false);
   const [editingCompany, setEditingCompany] = useState(null);
@@ -247,12 +246,12 @@ export default function App() {
   };
 
   const handleResetDefaults = () => {
-    if (!window.confirm('Restore the 10 pre-loaded Efficient Heat Treater companies?')) {
+    if (!window.confirm('Restore the 15 pre-loaded Efficient Heat Treater companies?')) {
       return;
     }
     const reset = resetDefaultCompanies();
     setCompanies(reset);
-    showToast('Restored 10 default companies');
+    showToast('Restored 15 default companies');
   };
 
   const ai = useAiAssistant({
@@ -307,8 +306,8 @@ export default function App() {
           </div>
           <button
             type="button"
-            onClick={() => setFloatingChatOpen((v) => !v)}
-            aria-label="Toggle AI Assistant"
+            onClick={() => setActiveTab('assistant')}
+            aria-label="Open AI Bill Assistant"
             className="rounded-lg bg-emerald-800 p-1.5 text-emerald-100"
           >
             <Bot className="h-5 w-5" />
@@ -456,31 +455,6 @@ export default function App() {
           )}
         </main>
       </div>
-
-      {/* Floating AI Assistant Button + Popup (hidden on dedicated assistant tab) */}
-      {activeTab !== 'assistant' && (
-        <div className="no-print fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
-          {floatingChatOpen && (
-            <AiChatPanel
-              compact
-              messages={ai.messages}
-              onSendMessage={ai.sendMessage}
-              isBusy={ai.isBusy}
-              geminiKey={ai.geminiKey}
-              onSaveGeminiKey={ai.saveGeminiKey}
-              onClose={() => setFloatingChatOpen(false)}
-            />
-          )}
-          <button
-            type="button"
-            onClick={() => setFloatingChatOpen((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-3 text-xs font-bold text-white shadow-xl ring-2 ring-emerald-400/30 transition hover:bg-emerald-900"
-          >
-            <Bot className="h-4 w-4 text-emerald-300" />
-            <span>{floatingChatOpen ? 'Close Assistant' : 'AI Bill Assistant'}</span>
-          </button>
-        </div>
-      )}
 
       {/* Company Add/Edit Modal */}
       <CompanyModal

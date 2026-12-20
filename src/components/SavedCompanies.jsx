@@ -400,7 +400,7 @@ export default function SavedCompanies({
             Saved Companies ({companies.length})
           </h2>
           <p className="text-xs text-slate-500">
-            Pre-loaded with 10 clients and synced with localStorage. Changes persist across reloads.
+            Pre-loaded with 15 clients and synced with localStorage. Changes persist across reloads.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -410,7 +410,7 @@ export default function SavedCompanies({
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset 10 Defaults
+            Reset 15 Defaults
           </button>
           <button
             type="button"
